@@ -1,26 +1,14 @@
 /**
  *
- * MAIN CLASS - UseCase1HotelBookingApp
+ * MAIN CLASS - UseCase2RoomInitialization
  *
- * Use Case 1: Application Entry & Welcome Message
+ * Use Case 2: Basic Room Types & Static Availability
  *
  * Description:
- * This class represents the entry point of the
- * Hotel Booking Management System.
+ * Demonstrates room initialization using domain models
+ * before introducing centralized inventory management.
  *
- * At this stage, the application:
- * - Starts execution from the main() method
- * - Displays a welcome message to the user
- * - Confirms that the system has started successfully
- *
- * No business logic, data structures, or user input
- * is implemented in this use case.
- *
- * The goal is to establish a clear and predictable
- * application startup point.
- *
- * @author Developer
- * @version 1.0
+ * @version 2.1
  */
 
 public class BookMyStayApp {
@@ -28,22 +16,102 @@ public class BookMyStayApp {
     /**
      * Application entry point.
      *
-     * This method is the first method executed
-     * when the program is launched by the JVM.
-     *
      * @param args Command-line arguments
      */
     public static void main(String[] args) {
 
-        System.out.println("======================================");
-        System.out.println("        BOOK MY STAY APPLICATION      ");
-        System.out.println("           Version 1.0                ");
-        System.out.println("======================================");
+        System.out.println("====== BOOK MY STAY - ROOM TYPES ======");
 
-        System.out.println("Welcome to the Hotel Booking Management System!");
-        System.out.println("System started successfully.");
-        System.out.println("Thank you for using Book My Stay.");
+        // Creating room objects
+        Room singleRoom = new SingleRoom();
+        Room doubleRoom = new DoubleRoom();
+        Room suiteRoom = new SuiteRoom();
 
+        // Static availability variables
+        int singleRoomAvailability = 10;
+        int doubleRoomAvailability = 5;
+        int suiteRoomAvailability = 2;
+
+        System.out.println("\n--- Single Room ---");
+        singleRoom.displayRoomDetails();
+        System.out.println("Available Rooms: " + singleRoomAvailability);
+
+        System.out.println("\n--- Double Room ---");
+        doubleRoom.displayRoomDetails();
+        System.out.println("Available Rooms: " + doubleRoomAvailability);
+
+        System.out.println("\n--- Suite Room ---");
+        suiteRoom.displayRoomDetails();
+        System.out.println("Available Rooms: " + suiteRoomAvailability);
+
+        System.out.println("\nSystem execution completed.");
+    }
+}
+
+
+/**
+ *
+ * ABSTRACT CLASS - Room
+ *
+ * Represents a generic hotel room.
+ *
+ * @version 2.1
+ */
+abstract class Room {
+
+    protected int numberOfBeds;
+    protected int squareFeet;
+    protected double pricePerNight;
+
+    public Room(int numberOfBeds, int squareFeet, double pricePerNight) {
+        this.numberOfBeds = numberOfBeds;
+        this.squareFeet = squareFeet;
+        this.pricePerNight = pricePerNight;
+    }
+
+    public void displayRoomDetails() {
+        System.out.println("Beds: " + numberOfBeds);
+        System.out.println("Room Size: " + squareFeet + " sq ft");
+        System.out.println("Price Per Night: ₹" + pricePerNight);
+    }
+}
+
+
+/**
+ * CLASS - SingleRoom
+ * Represents a single room in the hotel.
+ * @version 2.1
+ */
+class SingleRoom extends Room {
+
+    public SingleRoom() {
+        super(1, 250, 1500.0);
+    }
+}
+
+
+/**
+ * CLASS - DoubleRoom
+ * Represents a double room in the hotel.
+ * @version 2.1
+ */
+class DoubleRoom extends Room {
+
+    public DoubleRoom() {
+        super(2, 400, 2500.0);
+    }
+}
+
+
+/**
+ * CLASS - SuiteRoom
+ * Represents a suite room in the hotel.
+ * @version 2.1
+ */
+class SuiteRoom extends Room {
+
+    public SuiteRoom() {
+        super(3, 750, 5000.0);
     }
 }
 
